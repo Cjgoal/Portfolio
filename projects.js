@@ -1,13 +1,13 @@
 // To add a project: copy a { ... }, block, paste it where you want it, and edit it.
 // Only id, title and thumbnail are required.
 //   id        short unique name, used for sharing (yoursite/#cnc)
-//   featured  true = large card
+//   category  shown on the tile when hovering
 //   link      card opens another website instead of a popup
 //   video     YouTube embed link     pdf     path to a PDF
 //   images    list of photo paths    details longer write-up
 const projects = [
 {
-  id: "fsae", featured: true,
+  id: "fsae", category: "Student team",
   title: "Highlander Racing (FSAE)",
   summary: "Differential assembly and scatter shield design for UC Riverside’s Formula SAE vehicle.",
   tags: ["SolidWorks", "FEA", "Drivetrain"],
@@ -17,7 +17,7 @@ const projects = [
   images: ["assets/FSAE ScatterShield Drawing.png", "assets/IMG_6525.jpeg", "assets/IMG_6524.jpeg", "assets/IMG_6508.jpeg"]
 },
 {
-  id: "combat", featured: true,
+  id: "combat", category: "Robotics",
   title: "60 lb Combat Robot",
   summary: "A 60 lb heavyweight robot engineered for impact durability within a limited budget.",
   tags: ["6061 aluminum", "Steel weapon", "250 mph tip speed design"],
@@ -27,7 +27,7 @@ const projects = [
   images: ["Robot.jpeg", "Robot 2.jpeg", "burnt robot.JPG", "RoboGames 2024.png", "IMG_3930.jpeg", "IMG_4090.jpeg", "IMG_4160.jpeg", "IMG_4198.jpeg", "IMG_4200.jpeg", "IMG_4201.jpeg", "IMG_4219.jpeg", "IMG_4391.jpeg", "IMG_4397.jpeg", "IMG_9849.jpeg"].map(f => "assets/" + f)
 },
 {
-  id: "ride-shield",
+  id: "ride-shield", category: "Capstone",
   title: "Ride Shield (Capstone)",
   summary: "An automated, Bluetooth-activated bicycle security system.",
   tags: ["ESP32", "BLE", "iOS app"],
@@ -36,7 +36,7 @@ const projects = [
   details: "This capstone project integrated a prototype mechanical braking system with a custom iPhone application that communicates with an ESP32 over Bluetooth Low Energy. It was presented to local technology groups in the Tri-Valley."
 },
 {
-  id: "pixels",
+  id: "pixels", category: "Personal project",
   title: "Pleasanton Pixels",
   summary: "Computer-controlled holiday light displays.",
   tags: ["Raspberry Pi", "Power distribution", "xLights"],
@@ -47,7 +47,7 @@ const projects = [
   images: ["Halloween Outdoor Setup.JPG", "Controller Box.JPG", "Light Wall & Tune to sign.JPG", "Hosue layout.png", "Snowflakes.jpeg", "Soldering.JPG", "Drilling PVC.JPG", "sequnce.png", "Pleasanton Pixels 2.JPG", "Pleasanton Pixels 3.JPG", "Pleasanton Pixels 4.JPG"].map(f => "assets/" + f)
 },
 {
-  id: "cnc",
+  id: "cnc", category: "Personal project",
   title: "CNC Router",
   summary: "A CNC router built to support personal fabrication projects.",
   tags: ["LinuxCNC", "Fusion 360 CAM"],
@@ -56,7 +56,7 @@ const projects = [
   images: ["assets/Cnc build 2.JPG", "assets/Cnc build.JPG", "assets/IMG_4555.jpeg"]
 },
 {
-  id: "fabrication",
+  id: "fabrication", category: "Coursework",
   title: "Manufacturing and Fabrication",
   summary: "Practical coursework in welding, automotive technology, and robotics.",
   tags: ["Welding", "3D printing", "Laser cutting"],
@@ -66,14 +66,14 @@ const projects = [
   images: ["assets/Welding Class.jpeg", "assets/Automotive Class.jpeg", "assets/IMG_3925.jpeg", "assets/IMG_5657.jpeg"]
 },
 {
-  id: "award",
+  id: "award", category: "Recognition",
   title: "Dreammakers and Risk-Takers Award",
   summary: "Recognized in a Pleasanton Weekly feature on innovation in the Tri-Valley.",
   thumbnail: "assets/Dream Makers & Risk-Takers.jpg",
   link: "https://www.pleasantonweekly.com/news/2024/12/11/the-future-of-innovation-bold-students-honored-as-tri-valleys-2024-dreammakers-and-risktakers/"
 },
 {
-  id: "misc",
+  id: "misc", category: "Other",
   title: "Additional Projects and Activities",
   thumbnail: "assets/Plane.jpeg",
   images: ["assets/Plane.jpeg", "assets/athletic net time.png", "assets/IMG_5752.jpeg", "assets/IMG_4778.jpeg"]
