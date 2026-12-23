@@ -7,10 +7,25 @@
 //   images    list of photo paths    details longer write-up
 const projects = [
 {
-  id: "fsae", category: "Student team",
-  title: "Highlander Racing (FSAE)",
+  id: "LVHV", category: "FSAE",
+  title: "27E LV-HV Lead",
   summary: "Differential assembly and scatter shield design for UC Riverside’s Formula SAE vehicle.",
-  tags: ["SolidWorks", "FEA", "Drivetrain"],
+  thumbnail: "assets/highlander racing.jpg",
+  details: "As a Drivetrain Engineering Associate with Highlander Racing, I designed a complete differential assembly and scatter shield. I applied SolidWorks finite element analysis to minimize deflection while maintaining low weight, and produced detailed engineering drawings.",
+  images: []
+},
+{
+  id: "Battery", category: "FSAE",
+  title: "27E Battery Lead",
+  summary: "Lead a team of 8 Engineers to design our 27E Subpacks and Battery container. ",
+  thumbnail: "assets/highlander racing.jpg",
+  details: "As the Battery Lead I worked to re-design and manufacture our Battery Cointainer and directed & oversaw the design of our new subpacks. I developed a bus bar calcuator to help us design effective and efficently sized bus bars.",
+  images: []
+},
+{
+  id: "intern", category: "FSAE",
+  title: "Highlander Racing Drivetrain Assoctiate & Systems",
+  summary: "Learned Solidworks FEA through designing a differential mount and worked hands on to help assemble the car.",
   thumbnail: "assets/highlander racing.jpg",
   pdf: "assets/Drivetrain Intern Project.pdf",
   details: "As a Drivetrain Engineering Associate with Highlander Racing, I designed a complete differential assembly and scatter shield. I applied SolidWorks finite element analysis to minimize deflection while maintaining low weight, and produced detailed engineering drawings.",
@@ -20,7 +35,6 @@ const projects = [
   id: "combat", category: "Robotics",
   title: "60 lb Combat Robot",
   summary: "A 60 lb heavyweight robot engineered for impact durability within a limited budget.",
-  tags: ["6061 aluminum", "Steel weapon", "250 mph tip speed design"],
   thumbnail: "assets/IMG_6491.jpeg",
   video: "https://www.youtube.com/embed/-laG-haSI4I",
   details: "I designed and fabricated a combat robot featuring a 6061 aluminum frame and a high kinetic energy steel weapon, with a design tip speed of 250 mph. The robot competed at RoboGames 2024 in San Jose.",
@@ -30,7 +44,6 @@ const projects = [
   id: "ride-shield", category: "Capstone",
   title: "Ride Shield (Capstone)",
   summary: "An automated, Bluetooth-activated bicycle security system.",
-  tags: ["ESP32", "BLE", "iOS app"],
   thumbnail: "assets/IMG_5276.jpeg",
   video: "https://www.youtube.com/embed/GA05c-eLNOg",
   details: "This capstone project integrated a prototype mechanical braking system with a custom iPhone application that communicates with an ESP32 over Bluetooth Low Energy. It was presented to local technology groups in the Tri-Valley."
@@ -39,7 +52,6 @@ const projects = [
   id: "pixels", category: "Personal project",
   title: "Pleasanton Pixels",
   summary: "Computer-controlled holiday light displays.",
-  tags: ["Raspberry Pi", "Power distribution", "xLights"],
   thumbnail: "assets/Pleasanton Pixels 1.JPG",
   video: "https://www.youtube.com/embed/tC4W2WbGR0o",
   details: "A large-scale engineering project encompassing Raspberry Pi control, custom power distribution, mechanical display design, manufacturing, and xLights sequencing.",
@@ -50,7 +62,6 @@ const projects = [
   id: "cnc", category: "Personal project",
   title: "CNC Router",
   summary: "A CNC router built to support personal fabrication projects.",
-  tags: ["LinuxCNC", "Fusion 360 CAM"],
   thumbnail: "assets/IMG_4555.jpeg",
   details: "I built and learned to operate a CNC router running LinuxCNC, using Fusion 360 for CAM. I have machined a range of materials with it, including HDPE, plywood, and aluminum.",
   images: ["assets/Cnc build 2.JPG", "assets/Cnc build.JPG", "assets/IMG_4555.jpeg"]
@@ -59,7 +70,6 @@ const projects = [
   id: "fabrication", category: "Coursework",
   title: "Manufacturing and Fabrication",
   summary: "Practical coursework in welding, automotive technology, and robotics.",
-  tags: ["Welding", "3D printing", "Laser cutting"],
   thumbnail: "assets/Welding Class.jpeg",
   video: "https://www.youtube.com/embed/h1hCHBayH5Q",
   details: "Formal training in multiple welding processes, metal manufacturing, 3D printing, laser cutting, and fabrication.",
