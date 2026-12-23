@@ -49,6 +49,22 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:20px}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:pointer}
 #viewer img{display:block;max-width:100%;max-height:75vh;margin:12px auto 0;clear:both}
 footer{text-align:center;padding-block:96px 40px}
+/* swipeable row */
+#grid{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 20px;scrollbar-width:none}
+.card,.card.featured{flex:0 0 min(380px,85%);scroll-snap-align:start}
+.card img,.card.featured img{aspect-ratio:4/5}
+.arrows{display:flex;justify-content:flex-end;gap:12px}
+.arrows button{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+/* project page */
+[hidden]{display:none!important}
+#page{max-width:1000px;margin:auto;padding:32px 20px 80px;text-align:center}
+#page h1{font-size:clamp(2.4rem,6vw,4.5rem);margin:32px 0 16px}
+#page .lead{font-size:1.5rem;color:var(--mute)}
+#page .body{max-width:65ch;margin:40px auto;text-align:left;font-size:1.2rem}
+#page .hero{width:100%;max-height:70vh;object-fit:cover;border-radius:18px;margin-top:32px}
+#page .gallery{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin:40px 0}
+#page .tags{display:flex;justify-content:center}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 </style>
 </head>
 <body>
@@ -58,14 +74,15 @@ footer{text-align:center;padding-block:96px 40px}
   <p>Mechanical engineering student at UC Riverside, focused on design, fabrication, and robotics.</p>
   <a class="pill" href="#projects">View Projects</a><a class="pill ghost" href="#contact">Contact Me</a>
 </header>
-<main class="wrap" id="projects"><h2>Projects</h2><div id="grid"></div></main>
+<main class="wrap" id="projects"><h2>Projects</h2><div id="grid"></div><div class="arrows"><button data-dir="-1" aria-label="Scroll left">‹</button><button data-dir="1" aria-label="Scroll right">›</button></div></main>
+<article id="page" hidden></article>
 <footer class="wrap" id="contact">
   <h2>Contact</h2>
   <p><a href="mailto:Colinjenn123@gmail.com">Colinjenn123@gmail.com</a><br>
   <a href="https://github.com/Cjgoal">GitHub</a><br>
   <a href="https://www.linkedin.com/in/colinj07/">LinkedIn</a></p>
 </footer>
-<dialog id="project"></dialog>
+
 <dialog id="viewer"><button class="close">Close</button><img alt=""></dialog>
 
 <script src="projects.js"></script>
@@ -76,42 +93,53 @@ const el = (tag, props = {}, ...kids) => {
   node.append(...kids.filter(Boolean));
   return node;
 };
-const modal = $('#project'), viewer = $('#viewer');
+const viewer = $('#viewer'), page = $('#page');
+const pages = projects.filter(p => !p.link);
 
 for (const p of projects) {
-  const card = el(p.link ? 'a' : 'button', { className: 'card' + (p.featured ? ' featured' : '') },
+  const card = el('a', { className: 'card', href: p.link || '#' + p.id },
     el('img', { src: p.thumbnail, alt: '', loading: 'lazy' }),
-    el('div', {},
-      el('h3', { textContent: p.title }),
-      el('p', { textContent: p.summary || '' }),
-      p.tags && el('ul', { className: 'tags' }, ...p.tags.map(t => el('li', { textContent: t })))));
-  if (p.link) Object.assign(card, { href: p.link, target: '_blank', rel: 'noopener' });
-  else card.onclick = () => location.hash = p.id;
+    el('div', {}, el('h3', { textContent: p.title }), el('p', { textContent: p.summary || '' })));
+  if (p.link) Object.assign(card, { target: '_blank', rel: 'noopener' });
   $('#grid').append(card);
 }
+for (const b of document.querySelectorAll('.arrows button'))
+  b.onclick = () => $('#grid').scrollBy({ left: b.dataset.dir * $('.card').offsetWidth, behavior: 'smooth' });
 
-function showFromHash() {
-  const p = projects.find(x => '#' + x.id === location.hash && !x.link);
-  if (!p) { modal.close(); return; }
-  modal.replaceChildren(...[
-    el('button', { className: 'close', textContent: 'Close', onclick: () => modal.close() }),
-    el('h2', { textContent: p.title }),
-    el('p', { textContent: p.details || '' }),
+const photo = (p, src, i) => el('img', { src, alt: `${p.title}, photo ${i + 1}`, loading: 'lazy', tabIndex: 0,
+  onclick: () => { viewer.querySelector('img').src = src; viewer.showModal(); },
+  onkeydown: e => { if (e.key === 'Enter') e.target.click(); } });
+
+// The part of the address after # decides which page shows
+function route() {
+  const i = pages.findIndex(x => '#' + x.id === location.hash), p = pages[i];
+  viewer.close();
+  $('header').hidden = $('main').hidden = !!p;
+  page.hidden = !p;
+  page.replaceChildren();
+  document.title = (p ? p.title + ' | ' : '') + 'Colin Jennings';
+  if (!p) { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); return; }
+  const next = pages[(i + 1) % pages.length];
+  page.append(...[
+    el('a', { href: '#projects', textContent: '‹ All projects' }),
+    el('h1', { textContent: p.title }),
+    el('p', { className: 'lead', textContent: p.summary || '' }),
+    el('img', { className: 'hero', src: p.thumbnail, alt: p.title }),
+    p.details && el('p', { className: 'body', textContent: p.details }),
+    p.tags && el('ul', { className: 'tags' }, ...p.tags.map(t => el('li', { textContent: t }))),
     p.video && el('iframe', { src: p.video, title: p.title + ' video', allowFullscreen: true }),
-    p.pdf && el('p', {}, el('a', { href: p.pdf, target: '_blank', textContent: 'Open the project slides (PDF)' })),
-    el('div', { className: 'gallery' }, ...(p.images || []).map((src, i) =>
-      el('img', { src, alt: `${p.title}, photo ${i + 1}`, loading: 'lazy', tabIndex: 0,
-        onclick: () => { viewer.querySelector('img').src = src; viewer.showModal(); },
-        onkeydown: e => { if (e.key === 'Enter') e.target.click(); } })))
+    p.pdf && el('p', {}, el('a', { href: p.pdf, target: '_blank', textContent: 'View project slides (PDF)' })),
+    el('div', { className: 'gallery' }, ...(p.images || []).map((s, n) => photo(p, s, n))),
+    el('div', { className: 'next' },
+      el('a', { href: '#projects', textContent: '‹ All projects' }),
+      el('a', { href: '#' + next.id, textContent: 'Next: ' + next.title + ' ›' }))
   ].filter(Boolean));
-  if (!modal.open) modal.showModal();
+  scrollTo({ top: 0, behavior: 'instant' });
 }
-// Clearing the popup also stops any playing video
-modal.onclose = () => { modal.replaceChildren(); history.replaceState(null, '', location.pathname); };
-for (const d of [modal, viewer]) d.addEventListener('click', e => { if (e.target === d) d.close(); });
+viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
 viewer.querySelector('button').onclick = () => viewer.close();
-addEventListener('hashchange', showFromHash);
-showFromHash();
+addEventListener('hashchange', route);
+route();
 </script>
 </body>
 </html>
