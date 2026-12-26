@@ -9,16 +9,16 @@ const projects = [
 {
   id: "LVHV", category: "FSAE",
   title: "27E LV-HV Lead",
-  summary: "Differential assembly and scatter shield design for UC Riverside’s Formula SAE vehicle.",
-  thumbnail: "assets/highlander racing.jpg",
-  details: "As a Drivetrain Engineering Associate with Highlander Racing, I designed a complete differential assembly and scatter shield. I applied SolidWorks finite element analysis to minimize deflection while maintaining low weight, and produced detailed engineering drawings.",
+  summary: "High Voltage distribution assembly",
+  thumbnail: "assets/highVoltageAssembly.PNG",
+  details: "As the LV-HV lead I designed a high voltage distribution box with the required Energy meter connection and Manual Service Disconnect, procured a new inverter for our higher voltage architechure and created boxes to house all custom pcb's on the car.",
   images: []
 },
 {
   id: "Battery", category: "FSAE",
   title: "27E Battery Lead",
   summary: "Lead a team of 8 Engineers to design our 27E Subpacks and Battery container. ",
-  thumbnail: "assets/highlander racing.jpg",
+  thumbnail: "assets/AccumulatorMasterAssembly.PNG",
   details: "As the Battery Lead I worked to re-design and manufacture our Battery Cointainer and directed & oversaw the design of our new subpacks. I developed a bus bar calcuator to help us design effective and efficently sized bus bars.",
   images: []
 },
